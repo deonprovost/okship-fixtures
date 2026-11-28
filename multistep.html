@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two-step activation flow</title>
+  </head>
+  <body>
+    <!--
+      A′ multi-step witness fixture (source of truth for the R2-hosted copy).
+
+      The goal GENUINELY requires two actions, and each action produces a
+      DISTINCT, id-anchored DOM delta so the runner derives a DIFFERENT per-step
+      outcome_signature for each:
+
+        step 1 — click #start   -> appends button #continue        -> {kind:selector, selector:"#continue"}
+        step 2 — click #continue-> appends link   #confirmation     -> {kind:selector, selector:"#confirmation"}
+
+      Both revealed elements match buildElementDigest's selector set
+      (button / a[href]), carry a UNIQUE id (durable() -> anchor "id", never
+      positional), and are appended (existing elements keep their selectors, so
+      no phantom/positional diff). The confirmation is absent before step 2, so a
+      single-shot run cannot satisfy the goal — it forces the agentic loop to act
+      twice. See scripts/smoke-aprime-multistep.ts.
+    -->
+    <h1>Two-step activation flow</h1>
+    <p id="instructions">Click Start, then click Continue, to reach the confirmation.</p>
+    <button id="start" type="button">Start</button>
+    <div id="stage"></div>
+
+    <script>
+      document.getElementById("start").addEventListener("click", function () {
+        if (document.getElementById("continue")) return;
+        var cont = document.createElement("button");
+        cont.id = "continue";
+        cont.type = "button";
+        cont.textContent = "Continue";
+        cont.addEventListener("click", function () {
+          if (document.getElementById("confirmation")) return;
+          var done = document.createElement("a");
+          done.id = "confirmation";
+          done.href = "#";
+          done.textContent = "Success! Flow complete";
+          document.getElementById("stage").appendChild(done);
+        });
+        document.getElementById("stage").appendChild(cont);
+      });
+    </script>
+  </body>
+</html>
