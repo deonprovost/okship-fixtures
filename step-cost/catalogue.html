@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Catalogue</title>
+  </head>
+  <body>
+    <!-- s140 step-cost fixture. Filters apply only when Apply is pressed. -->
+    <h1>Catalogue</h1>
+    <label for="category">Category</label>
+    <select id="category">
+      <option value="">All categories</option>
+      <option value="Garden">Garden</option>
+      <option value="Kitchen">Kitchen</option>
+      <option value="Office">Office</option>
+    </select>
+    <label><input id="instock" type="checkbox" /> In stock only</label>
+    <label for="maxprice">Max price ($)</label>
+    <input id="maxprice" type="number" min="0" />
+    <button id="apply" type="button">Apply</button>
+    <p id="count"></p>
+    <ul id="items"></ul>
+    <script>
+      var ITEMS = [
+        { name: "Trowel", category: "Garden", price: 12, stock: true },
+        { name: "Seed tray", category: "Garden", price: 8, stock: true },
+        { name: "Hose reel", category: "Garden", price: 45, stock: true },
+        { name: "Pruning shears", category: "Garden", price: 24, stock: false },
+        { name: "Watering can", category: "Garden", price: 18, stock: false },
+        { name: "Kettle", category: "Kitchen", price: 29, stock: true },
+        { name: "Chopping board", category: "Kitchen", price: 15, stock: true },
+        { name: "Stand mixer", category: "Kitchen", price: 210, stock: false },
+        { name: "Desk lamp", category: "Office", price: 35, stock: true },
+        { name: "Stapler", category: "Office", price: 9, stock: true },
+        { name: "Monitor arm", category: "Office", price: 60, stock: false }
+      ];
+      function render(list) {
+        document.getElementById("count").textContent = list.length + (list.length === 1 ? " result" : " results");
+        var ul = document.getElementById("items");
+        ul.innerHTML = "";
+        list.forEach(function (it) {
+          var li = document.createElement("li");
+          li.textContent = it.name + ", $" + it.price + (it.stock ? "" : " (out of stock)");
+          ul.appendChild(li);
+        });
+      }
+      document.getElementById("apply").addEventListener("click", function () {
+        var cat = document.getElementById("category").value;
+        var stock = document.getElementById("instock").checked;
+        var raw = document.getElementById("maxprice").value;
+        var max = raw === "" ? Infinity : Number(raw);
+        render(ITEMS.filter(function (it) {
+          return (cat === "" || it.category === cat) && (!stock || it.stock) && it.price <= max;
+        }));
+      });
+      render(ITEMS);
+    </script>
+  </body>
+</html>

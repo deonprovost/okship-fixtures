@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Shop</title>
+  </head>
+  <body>
+    <!-- s140 step-cost fixture. The order total appears only after Checkout. Prices are fixed. -->
+    <h1>Shop</h1>
+    <ul>
+      <li>Notebook, $4.00 <button id="add-notebook" type="button">Add Notebook</button></li>
+      <li>Pen, $1.50 <button id="add-pen" type="button">Add Pen</button></li>
+      <li>Mug, $9.00 <button id="add-mug" type="button">Add Mug</button></li>
+    </ul>
+    <h2>Cart</h2>
+    <ul id="cart"></ul>
+    <button id="checkout" type="button">Checkout</button>
+    <p id="total"></p>
+    <script>
+      var ITEMS = { notebook: { name: "Notebook", cents: 400 }, pen: { name: "Pen", cents: 150 }, mug: { name: "Mug", cents: 900 } };
+      var qty = { notebook: 0, pen: 0, mug: 0 };
+      function money(c) { return "$" + (c / 100).toFixed(2); }
+      function render() {
+        document.getElementById("total").textContent = "";
+        var ul = document.getElementById("cart");
+        ul.innerHTML = "";
+        Object.keys(qty).forEach(function (k) {
+          if (qty[k] === 0) return;
+          var li = document.createElement("li");
+          li.appendChild(document.createTextNode(ITEMS[k].name + " x " + qty[k] + " "));
+          var minus = document.createElement("button");
+          minus.type = "button";
+          minus.id = "remove-" + k;
+          minus.textContent = "Remove one " + ITEMS[k].name;
+          minus.addEventListener("click", function () { qty[k] -= 1; render(); });
+          li.appendChild(minus);
+          ul.appendChild(li);
+        });
+        if (ul.children.length === 0) ul.innerHTML = "<li>Your cart is empty</li>";
+      }
+      Object.keys(ITEMS).forEach(function (k) {
+        document.getElementById("add-" + k).addEventListener("click", function () { qty[k] += 1; render(); });
+      });
+      document.getElementById("checkout").addEventListener("click", function () {
+        var c = 0;
+        Object.keys(qty).forEach(function (k) { c += qty[k] * ITEMS[k].cents; });
+        document.getElementById("total").textContent = "Order total: " + money(c);
+      });
+      render();
+    </script>
+  </body>
+</html>

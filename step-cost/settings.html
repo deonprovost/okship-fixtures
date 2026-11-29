@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Notification settings</title>
+  </head>
+  <body>
+    <!-- s140 step-cost fixture. Three tabs; the saved summary reflects the controls at Save. -->
+    <h1>Settings</h1>
+    <div role="tablist">
+      <button id="tab-profile" type="button" role="tab">Profile</button>
+      <button id="tab-notifications" type="button" role="tab">Notifications</button>
+      <button id="tab-billing" type="button" role="tab">Billing</button>
+    </div>
+    <section id="panel-profile">
+      <p>Profile details are managed by your administrator.</p>
+    </section>
+    <section id="panel-notifications" hidden>
+      <label><input id="email" type="checkbox" checked /> Email</label>
+      <label><input id="sms" type="checkbox" checked /> SMS</label>
+      <label><input id="push" type="checkbox" /> Push</label>
+      <label for="digest">Digest</label>
+      <select id="digest">
+        <option value="Daily" selected>Daily</option>
+        <option value="Weekly">Weekly</option>
+        <option value="Never">Never</option>
+      </select>
+      <button id="save" type="button">Save</button>
+      <p id="saved" role="status"></p>
+    </section>
+    <section id="panel-billing" hidden>
+      <p>No invoices yet.</p>
+    </section>
+    <script>
+      ["profile", "notifications", "billing"].forEach(function (t) {
+        document.getElementById("tab-" + t).addEventListener("click", function () {
+          ["profile", "notifications", "billing"].forEach(function (u) {
+            document.getElementById("panel-" + u).hidden = u !== t;
+          });
+        });
+      });
+      function onOff(id) { return document.getElementById(id).checked ? "on" : "off"; }
+      document.getElementById("save").addEventListener("click", function () {
+        document.getElementById("saved").textContent =
+          "Saved: Email " + onOff("email") + ", SMS " + onOff("sms") + ", Push " + onOff("push") +
+          ", digest " + document.getElementById("digest").value;
+      });
+    </script>
+  </body>
+</html>

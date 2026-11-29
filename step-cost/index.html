@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Step-cost fixtures</title>
+  </head>
+  <body>
+    <!--
+      s140 step-cost prep: THE START PAGE of every fixture scenario. The App's URL is this page,
+      so every scenario's first action is opening one flow from the list below. Every flow is a
+      static page with fixed data and plain JavaScript: no server, no storage, no network call,
+      nothing that writes. Ground truth is BY CONSTRUCTION -- each scenario's expected result is
+      what this source does, and docs/plans/s140-step-cost-procedure.md states it per row.
+      Hosted with the other okship-fixtures pages (docs/fixtures/okship-fixtures/README.md), under step-cost/.
+    -->
+    <h1>Step-cost fixtures</h1>
+    <ul>
+      <li><a id="open-wizard" href="wizard.html">Account setup wizard</a></li>
+      <li><a id="open-stores" href="stores.html">Store finder</a></li>
+      <li><a id="open-shop" href="shop.html">Shop</a></li>
+      <li><a id="open-orders" href="orders.html">Orders</a></li>
+      <li><a id="open-settings" href="settings.html">Notification settings</a></li>
+      <li><a id="open-catalogue" href="catalogue.html">Catalogue</a></li>
+      <li><a id="open-contact" href="contact.html">Contact form</a></li>
+      <li><a id="open-activation" href="../multistep.html">Two-step activation flow</a></li>
+    </ul>
+  </body>
+</html>

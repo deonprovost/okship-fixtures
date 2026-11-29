@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Orders</title>
+  </head>
+  <body>
+    <!-- s140 step-cost fixture. 20 orders, 5 per page; a status shows only on the order's page. -->
+    <h1>Orders</h1>
+    <p id="page-label"></p>
+    <ul id="orders"></ul>
+    <button id="prev" type="button">Previous page</button>
+    <button id="next" type="button">Next page</button>
+    <section id="order" hidden>
+      <h2 id="o-title"></h2>
+      <p id="o-status"></p>
+      <button id="back" type="button">Back to orders</button>
+    </section>
+    <script>
+      var STATUSES = ["Processing", "Shipped", "Delivered", "Cancelled"];
+      var ORDERS = [];
+      for (var i = 0; i < 20; i++) {
+        // Order 1001 + i. Status cycles by (i * 3) mod 4, so neighbours differ. Page 3 holds
+        // 1011 Delivered, 1012 Shipped, 1013 Processing, 1014 Cancelled, 1015 Delivered.
+        ORDERS.push({ id: 1001 + i, status: STATUSES[(i * 3) % 4] });
+      }
+      var page = 1;
+      function render() {
+        document.getElementById("order").hidden = true;
+        document.getElementById("page-label").textContent = "Page " + page + " of 4";
+        var ul = document.getElementById("orders");
+        ul.innerHTML = "";
+        ORDERS.slice((page - 1) * 5, page * 5).forEach(function (o) {
+          var li = document.createElement("li");
+          var b = document.createElement("button");
+          b.type = "button";
+          b.id = "order-" + o.id;
+          b.textContent = "Order #" + o.id;
+          b.addEventListener("click", function () {
+            document.getElementById("o-title").textContent = "Order #" + o.id;
+            document.getElementById("o-status").textContent = "Status: " + o.status;
+            document.getElementById("order").hidden = false;
+          });
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+      }
+      document.getElementById("prev").addEventListener("click", function () { if (page > 1) { page--; render(); } });
+      document.getElementById("next").addEventListener("click", function () { if (page < 4) { page++; render(); } });
+      document.getElementById("back").addEventListener("click", render);
+      render();
+    </script>
+  </body>
+</html>

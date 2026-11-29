@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Account setup wizard</title>
+  </head>
+  <body>
+    <!-- s140 step-cost fixture. Three steps; each Next is refused until its step is filled. -->
+    <h1>Account setup wizard</h1>
+    <p id="progress">Step 1 of 3</p>
+    <section id="step1">
+      <label for="name">Your name</label>
+      <input id="name" type="text" />
+      <button id="next1" type="button">Next</button>
+      <p id="err1" role="alert"></p>
+    </section>
+    <section id="step2" hidden>
+      <label for="plan">Plan</label>
+      <select id="plan">
+        <option value="">Choose a plan</option>
+        <option value="Free">Free</option>
+        <option value="Team">Team</option>
+        <option value="Business">Business</option>
+      </select>
+      <button id="next2" type="button">Next</button>
+      <p id="err2" role="alert"></p>
+    </section>
+    <section id="step3" hidden>
+      <label><input id="terms" type="checkbox" /> I accept the terms</label>
+      <button id="finish" type="button">Finish</button>
+      <p id="err3" role="alert"></p>
+    </section>
+    <section id="done" hidden>
+      <h2 id="done-title"></h2>
+      <p id="done-price"></p>
+    </section>
+    <script>
+      var PRICES = { Free: "$0", Team: "$29", Business: "$79" };
+      function show(id) {
+        ["step1", "step2", "step3", "done"].forEach(function (s) {
+          document.getElementById(s).hidden = s !== id;
+        });
+      }
+      document.getElementById("next1").addEventListener("click", function () {
+        if (document.getElementById("name").value.trim() === "") {
+          document.getElementById("err1").textContent = "Enter your name to continue.";
+          return;
+        }
+        document.getElementById("progress").textContent = "Step 2 of 3";
+        show("step2");
+      });
+      document.getElementById("next2").addEventListener("click", function () {
+        if (document.getElementById("plan").value === "") {
+          document.getElementById("err2").textContent = "Choose a plan to continue.";
+          return;
+        }
+        document.getElementById("progress").textContent = "Step 3 of 3";
+        show("step3");
+      });
+      document.getElementById("finish").addEventListener("click", function () {
+        if (!document.getElementById("terms").checked) {
+          document.getElementById("err3").textContent = "Accept the terms to finish.";
+          return;
+        }
+        var name = document.getElementById("name").value.trim();
+        var plan = document.getElementById("plan").value;
+        document.getElementById("progress").textContent = "Complete";
+        document.getElementById("done-title").textContent =
+          "Setup complete for " + name + " on the " + plan + " plan";
+        document.getElementById("done-price").textContent = "Monthly price: " + PRICES[plan];
+        show("done");
+      });
+    </script>
+  </body>
+</html>

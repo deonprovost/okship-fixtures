@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <title>Store finder</title>
+  </head>
+  <body>
+    <!-- s140 step-cost fixture. No results until a search is run; details only after a click. -->
+    <h1>Store finder</h1>
+    <label for="q">Search stores</label>
+    <input id="q" type="search" />
+    <button id="search" type="button">Search</button>
+    <p id="count"></p>
+    <ul id="results"></ul>
+    <section id="details" hidden>
+      <h2 id="d-name"></h2>
+      <p id="d-address"></p>
+      <h3>Opening hours</h3>
+      <ul id="d-hours"></ul>
+    </section>
+    <script>
+      var STORES = [
+        { id: "ashford", name: "Ashford", address: "4 Quay Street", hours: ["Monday to Friday: 09:00-18:00", "Saturday: 09:00-17:00", "Sunday: 10:00-16:00"] },
+        { id: "millbrook", name: "Millbrook", address: "17 Mill Lane", hours: ["Monday to Friday: 08:00-19:00", "Saturday: 08:30-17:00", "Sunday: closed"] },
+        { id: "millhaven", name: "Millhaven", address: "2 Harbour Road", hours: ["Monday to Friday: 09:00-17:30", "Saturday: 10:00-16:00", "Sunday: closed"] },
+        { id: "northgate", name: "Northgate", address: "88 North Road", hours: ["Monday to Friday: 07:30-20:00", "Saturday: 08:00-18:00", "Sunday: 09:00-15:00"] },
+        { id: "riverside", name: "Riverside", address: "1 Bank Walk", hours: ["Monday to Friday: 09:00-18:00", "Saturday: 09:00-18:00", "Sunday: closed"] },
+        { id: "windmill-park", name: "Windmill Park", address: "40 Park Avenue", hours: ["Monday to Friday: 10:00-18:00", "Saturday: 10:00-18:00", "Sunday: 11:00-17:00"] }
+      ];
+      function showDetails(s) {
+        document.getElementById("d-name").textContent = s.name;
+        document.getElementById("d-address").textContent = s.address;
+        var ul = document.getElementById("d-hours");
+        ul.innerHTML = "";
+        s.hours.forEach(function (h) {
+          var li = document.createElement("li");
+          li.textContent = h;
+          ul.appendChild(li);
+        });
+        document.getElementById("details").hidden = false;
+      }
+      document.getElementById("search").addEventListener("click", function () {
+        var q = document.getElementById("q").value.trim().toLowerCase();
+        var hits = q === "" ? [] : STORES.filter(function (s) { return s.name.toLowerCase().indexOf(q) !== -1; });
+        document.getElementById("count").textContent = hits.length + (hits.length === 1 ? " store" : " stores");
+        document.getElementById("details").hidden = true;
+        var ul = document.getElementById("results");
+        ul.innerHTML = "";
+        hits.forEach(function (s) {
+          var li = document.createElement("li");
+          var b = document.createElement("button");
+          b.type = "button";
+          b.id = "store-" + s.id;
+          b.textContent = s.name;
+          b.addEventListener("click", function () { showDetails(s); });
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+      });
+    </script>
+  </body>
+</html>
